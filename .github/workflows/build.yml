@@ -1,0 +1,15 @@
+name: Build Extension
+on: workflow_dispatch
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: nuget/setup-nuget@v2
+      - uses: microsoft/setup-msbuild@v2
+      - run: nuget restore PSNLibrary.sln
+      - run: msbuild PSNLibrary.sln /p:Configuration=Release
+      - uses: actions/upload-artifact@v4
+        with:
+          name: PSNLibrary-Release
+          path: bin/Release/
